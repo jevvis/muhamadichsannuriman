@@ -282,7 +282,7 @@ function Gallery({ prefix, sectionId, imageSets, showCta }: { prefix: string; se
   )
 }
 
-const WORK_COUNTS = [0, 4, 0, 0] // hanya project Gojek yang punya foto
+const WORK_COUNTS = [0, 0, 0, 4] // hanya project Gojek yang punya foto
 const ORG_COUNTS = [0, 0, 6] // foto hanya untuk KKN
 
 export default function WorkGallery() {

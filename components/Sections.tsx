@@ -1141,11 +1141,7 @@ export function AwardsSection() {
 
   const certificationsList = [
     { id: 1, image: '/galeri/cert-1.jpg' as string | undefined, file: undefined as string | undefined },
-    { id: 2, image: '/galeri/cert-2.jpg' as string | undefined, file: undefined as string | undefined },
-    { id: 3, image: '/galeri/cert-3.jpg' as string | undefined, file: undefined as string | undefined },
-    { id: 4, image: '/galeri/cert-4.jpg' as string | undefined, file: undefined as string | undefined },
     { id: 5, image: '/galeri/cert-5.jpg' as string | undefined, file: undefined as string | undefined },
-    { id: 6, image: '/galeri/cert-6.jpg' as string | undefined, file: undefined as string | undefined },
     { id: 7, image: '/galeri/cert-7.jpg' as string | undefined, file: undefined as string | undefined },
   ].map((c) => ({
     ...c,

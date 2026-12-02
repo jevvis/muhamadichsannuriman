@@ -29,3 +29,10 @@ Judul "Kreatif. Memimpin. Terukur.", kutipan, 4 karakter kerja, bidang fokus, de
 5. CV tidak memuat periode kerja Joglo Mahakarya, Tianlala, maupun Seafood BI by Moms; periode ditulis umum.
 6. Dua video (`.mov` 29 MB dan `.mp4`) tidak dipasang (tidak ada slot video di Template 1).
 7. Foto wisuda memuat wajah keluarga/pejabat kampus; dipakai apa adanya (konteks wisuda).
+
+## Revisi 2026-12-03 (jawaban klien via WhatsApp)
+- Gojek: anggota digital marketing dan periklanan, 17 Mei — 30 Oktober 2025.
+- Joglo Mahakarya 1 Nov 2025 — 30 Jan 2026; Tianlala (PIC) 30 Sep — 1 Des 2026; Seafood BI by Moms 2 Feb — Agu 2026. Pengalaman diurutkan dari yang terbaru.
+- Ejaan nama: "Muhamad".
+- Sertifikat tanpa nama penerima dicabut (Soft Skills x3, Psychotition); sertifikat Gojek tetap atas permintaan klien. Angka "Juara 2" menjadi 2 (KIMPSI, Gojek).
+- Menunggu: foto PPL (klien akan unggah ke Drive) dan tautan Google Scholar.
