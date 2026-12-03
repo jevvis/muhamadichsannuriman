@@ -958,7 +958,7 @@ export function EducationSection() {
       gpaLabel: t('education.gpa.label'),
       status: t('education.1.status'),
       description: t('education.1.desc'),
-      images: [1, 2, 3, 4].map((m) => `/galeri/edu-1-${m}.jpg`),
+      images: [5, 1, 2, 3, 4].map((m) => `/galeri/edu-1-${m}.jpg`),
       imageTag: t('education.1.tag'),
       imageCaption: t('education.1.caption'),
       uni: t('education.1.uni'),

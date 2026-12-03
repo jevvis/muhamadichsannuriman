@@ -36,3 +36,10 @@ Judul "Kreatif. Memimpin. Terukur.", kutipan, 4 karakter kerja, bidang fokus, de
 - Ejaan nama: "Muhamad".
 - Sertifikat tanpa nama penerima dicabut (Soft Skills x3, Psychotition); sertifikat Gojek tetap atas permintaan klien. Angka "Juara 2" menjadi 2 (KIMPSI, Gojek).
 - Menunggu: foto PPL (klien akan unggah ke Drive) dan tautan Google Scholar.
+
+## Revisi 2026-12-03 (kedua): cover, foto PPL, foto tiap pekerjaan
+- Cover diganti dengan potongan foto berdiri kiriman klien (hanya dipotong). Cover lama (wisuda duduk, foto asli studio, bukan hasil Gemini) menjadi foto pertama Pendidikan.
+- Foto PPL dipasang (6) di kartu PPL dan dua petak kolase; thumbnail di luar kolase kini tampil di kolase saat diklik.
+- Foto kerja: Tianlala 5, Seafood BI 5, Joglo 6 (bingkai tegak 4:5); Gojek tetap 4. Label pengiriman kardus diburamkan.
+- Untuk dikonfirmasi: foto Seafood bertanggal 14 dan 18 November 2025, sedangkan periode dari klien Februari sampai Agustus 2026. Foto PPL bertanggal Agustus 2024 (periode di situs tetap "Masa Perkuliahan").
+- Foto PPL memuat wajah warga panti sosial; foto lembar stok Tianlala memuat daftar barang perusahaan.

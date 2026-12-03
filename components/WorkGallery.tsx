@@ -8,10 +8,12 @@ export function InternshipImageStack({
   images,
   title,
   align,
+  portrait = false,
 }: {
   images: string[]
   title: string
   align: 'left' | 'right'
+  portrait?: boolean
 }) {
   const { t } = useLanguage()
   const [activeIndex, setActiveIndex] = useState(0)
@@ -48,7 +50,7 @@ export function InternshipImageStack({
   return (
     <div className="w-full relative pt-7 pb-3 px-3 select-none">
       <div
-        className={`relative w-full aspect-video group ${images.length > 1 ? 'cursor-pointer' : ''}`}
+        className={`relative w-full ${portrait ? 'aspect-[4/5] max-w-sm mx-auto' : 'aspect-video'} group ${images.length > 1 ? 'cursor-pointer' : ''}`}
         onClick={handleNext}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
@@ -161,7 +163,7 @@ export function InternshipImageStack({
   )
 }
 
-function Gallery({ prefix, sectionId, imageSets, showCta }: { prefix: string; sectionId: string; imageSets: string[][]; showCta: boolean }) {
+function Gallery({ prefix, sectionId, imageSets, showCta, portraitSets = [] }: { prefix: string; sectionId: string; imageSets: string[][]; showCta: boolean; portraitSets?: number[] }) {
   const { t } = useLanguage()
 
   const internships = imageSets.map((images, i) => ({
@@ -174,6 +176,7 @@ function Gallery({ prefix, sectionId, imageSets, showCta }: { prefix: string; se
     description: t(`${prefix}.${i + 1}.desc`),
     tags: t(`${prefix}.${i + 1}.tags`).split('|'),
     images,
+    portrait: portraitSets.includes(i),
     align: (i % 2 === 0 ? 'right' : 'left') as 'right' | 'left',
   }))
 
@@ -251,7 +254,7 @@ function Gallery({ prefix, sectionId, imageSets, showCta }: { prefix: string; se
           ) : (
             <div
               key={idx}
-              className={`flex flex-col lg:flex-row gap-10 lg:gap-16 items-center mt-14 lg:mt-20 ${
+              className={`flex flex-col lg:flex-row gap-10 lg:gap-16 items-center mt-14 lg:mt-20 first:mt-0 ${
                 item.align === 'left' ? 'lg:flex-row-reverse' : ''
               }`}
             >
@@ -305,6 +308,7 @@ function Gallery({ prefix, sectionId, imageSets, showCta }: { prefix: string; se
                     images={item.images}
                     title={item.institution}
                     align={item.align}
+                    portrait={item.portrait}
                   />
                 </div>
               )}
@@ -316,11 +320,12 @@ function Gallery({ prefix, sectionId, imageSets, showCta }: { prefix: string; se
   )
 }
 
-const WORK_COUNTS = [0, 0, 0, 4] // hanya project Gojek yang punya foto
-const ORG_COUNTS = [0, 0, 6] // foto hanya untuk KKN
+const WORK_COUNTS = [5, 5, 6, 4]
+const WORK_PORTRAIT = [0, 1, 2] // foto tegak; Gojek (indeks 3) mendatar
+const ORG_COUNTS = [0, 6, 6] // foto untuk PPL dan KKN
 
 export default function WorkGallery() {
-  return <Gallery prefix="work" sectionId="work" showCta={false} imageSets={WORK_COUNTS.map((count, i) => Array.from({ length: count }, (_, m) => `/galeri/work-${i + 1}-${m + 1}.jpg`))} />
+  return <Gallery prefix="work" sectionId="work" showCta={false} portraitSets={WORK_PORTRAIT} imageSets={WORK_COUNTS.map((count, i) => Array.from({ length: count }, (_, m) => `/galeri/work-${i + 1}-${m + 1}.jpg`))} />
 }
 
 export function OrgActivities() {
@@ -339,12 +344,22 @@ export function OrgActivities() {
     photos: Array.from({ length: ORG_COUNTS[n - 1] }, (_, m) => `/galeri/org-${n}-${m + 1}.jpg`),
   }))
 
-  // Kolase gaya Template 1: dua kolom bertingkat, semua foto berasal dari KKN (org 3)
+  // Kolase gaya Template 1: dua kolom bertingkat, campuran PPL (org 2) dan KKN (org 3)
+  const ppl = organizations[1].photos
   const kkn = organizations[2].photos
-  const columns = [
-    { shift: '-translate-y-4', tiles: [{ org: 3, src: kkn[0], aspect: 'aspect-[4/5]' }, { org: 3, src: kkn[1], aspect: 'aspect-square' }] },
-    { shift: 'translate-y-3', tiles: [{ org: 3, src: kkn[2], aspect: 'aspect-square' }, { org: 3, src: kkn[3], aspect: 'aspect-[4/5]' }] },
+  const base = [
+    { shift: '-translate-y-4', tiles: [{ org: 2, src: ppl[1], aspect: 'aspect-[4/5]' }, { org: 3, src: kkn[1], aspect: 'aspect-square' }] },
+    { shift: 'translate-y-3', tiles: [{ org: 2, src: ppl[0], aspect: 'aspect-square' }, { org: 3, src: kkn[3], aspect: 'aspect-[4/5]' }] },
   ]
+  // thumbnail yang fotonya belum ada di kolase ditampilkan di petak pertama milik kegiatan itu
+  const shown = base.flatMap((c) => c.tiles)
+  const picked = activePhoto && !shown.some((tl) => tl.src === activePhoto) ? activePhoto : null
+  const pickedOrg = organizations.find((o) => picked !== null && o.photos.includes(picked))?.id
+  const swapped = shown.find((tl) => tl.org === pickedOrg)
+  const columns = base.map((c) => ({
+    ...c,
+    tiles: c.tiles.map((tl) => (picked && tl === swapped ? { ...tl, src: picked } : tl)),
+  }))
 
   const isMatch = (orgId: number, src: string) => (hoveredOrgId !== null && hoveredOrgId === orgId) || activePhoto === src
   const isDimmed = (orgId: number, src: string) => (hoveredOrgId !== null || activePhoto !== null) && !isMatch(orgId, src)
@@ -389,13 +404,13 @@ export function OrgActivities() {
               <div key={ci} className={`flex flex-col gap-3 sm:gap-4 ${col.shift}`}>
                 {col.tiles.map((tl) => (
                   <div
-                    key={tl.src}
+                    key={tl.aspect + tl.org}
                     onMouseEnter={() => setHoveredOrgId(tl.org)}
                     onMouseLeave={() => setHoveredOrgId(null)}
                     onClick={() => setActivePhoto((p) => (p === tl.src ? null : tl.src))}
                     className={`${tile} ${tl.aspect} ${wrapperClass(tl.org, tl.src)}`}
                   >
-                    <img src={tl.src} alt={t(`org.${tl.org}.inst`)} className={`w-full h-full object-cover transition-all duration-500 ${imageClass(tl.org, tl.src)}`} />
+                    <img src={tl.src} alt={t(`org.${tl.org}.inst`)} className={`w-full h-full ${tl.src === picked ? 'object-contain' : 'object-cover'} transition-all duration-500 ${imageClass(tl.org, tl.src)}`} />
                   </div>
                 ))}
               </div>
