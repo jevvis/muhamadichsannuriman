@@ -1083,7 +1083,7 @@ export function EducationSection() {
                   <div
                     onClick={() => setPhotos((p) => p.map((v, i) => (i === idx ? v + 1 : v)))}
                     title={t('ui.changePhoto')}
-                    className="relative w-full aspect-[3/4] sm:aspect-[4/3] lg:aspect-auto lg:h-full min-h-[260px] rounded-2xl overflow-hidden shadow-md border border-[var(--card-border)] bg-[var(--background)] group cursor-pointer"
+                    className="relative w-full aspect-[1100/1333] sm:max-w-md sm:mx-auto lg:max-w-none lg:aspect-auto lg:h-full min-h-[260px] rounded-2xl overflow-hidden shadow-md border border-[var(--card-border)] bg-[var(--background)] group cursor-pointer"
                   >
                     <img
                       src={edu.images[photos[idx] % edu.images.length]}
@@ -1093,7 +1093,7 @@ export function EducationSection() {
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
 
                     {/* University badge top-left */}
-                    <div className="absolute top-4 left-4 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-white text-xs font-semibold shadow-lg font-sans">
+                    <div className="absolute top-4 left-4 hidden lg:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-white text-xs font-semibold shadow-lg font-sans">
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="text-emerald-400">
                         <path d="M22 10 12 5 2 10l10 5 10-5z" />
                         <path d="M6 12v5c3 2.5 9 2.5 12 0v-5" />
@@ -1104,13 +1104,13 @@ export function EducationSection() {
 
                     {/* Penghitung foto (klik untuk ganti) */}
                     {edu.images.length > 1 && (
-                    <div className="absolute top-14 right-4 px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-md border border-white/20 text-white text-[10px] font-medium pointer-events-none">
+                    <div className="absolute top-4 lg:top-14 right-4 px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-md border border-white/20 text-white text-[10px] font-medium pointer-events-none">
                       {(photos[idx] % edu.images.length) + 1}/{edu.images.length}
                     </div>
                     )}
 
                     {/* Period pill top-right */}
-                    <div className="absolute top-4 right-4 hidden sm:inline-flex items-center px-3 py-1.5 rounded-full bg-emerald-500/90 backdrop-blur-md text-white text-[11px] font-sans font-bold shadow-lg">
+                    <div className="absolute top-4 right-4 hidden lg:inline-flex items-center px-3 py-1.5 rounded-full bg-emerald-500/90 backdrop-blur-md text-white text-[11px] font-sans font-bold shadow-lg">
                       {edu.period}
                     </div>
 
