@@ -212,12 +212,46 @@ function Gallery({ prefix, sectionId, imageSets, showCta }: { prefix: string; se
           )}
         </div>
 
-        {/* Alternating Story Cards with Animated Stacked Photos */}
-        <div className="flex flex-col gap-24 lg:gap-32">
-          {internships.map((item, idx) => (
+        {/* Kartu selebar halaman untuk pengalaman tanpa foto; cerita + tumpukan foto untuk yang berfoto */}
+        <div className="flex flex-col gap-6 lg:gap-8">
+          {internships.map((item, idx) => item.images.length === 0 ? (
+            <article
+              key={idx}
+              className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 p-6 md:p-10 rounded-3xl bg-[var(--card-bg)] border border-[var(--card-border)] shadow-sm hover:border-emerald-500/60 transition-colors font-sans"
+            >
+              <div className="lg:col-span-5 flex flex-col">
+                <div className="flex flex-wrap items-center gap-3 mb-4">
+                  <span className="text-xs font-bold px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
+                    {item.number}
+                  </span>
+                  <span className="text-[11px] tracking-widest text-[var(--muted)] uppercase font-semibold">{item.period}</span>
+                </div>
+                <h3 className="text-2xl md:text-3xl font-bold text-[var(--foreground)] mb-1">{item.institution}</h3>
+                <h4 className="text-lg md:text-xl font-semibold text-emerald-500 mb-2">{item.role}</h4>
+                <p className="text-xs md:text-sm font-semibold text-[var(--muted)] mb-5">
+                  {item.subtitle}{item.location && <> • <span className="opacity-75">{item.location}</span></>}
+                </p>
+                <div className="flex flex-wrap gap-2 lg:mt-auto">
+                  {item.tags.map((tag) => (
+                    <span key={tag} className="text-[10px] font-medium px-3 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] text-[var(--foreground)] opacity-90">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <ul className={`lg:col-span-7 grid grid-cols-1 ${item.description.split('|').length > 4 ? 'sm:grid-cols-2 sm:[&>li:last-child:nth-child(odd)]:col-span-2' : ''} gap-3 content-center`}>
+                {item.description.split('|').map((b) => (
+                  <li key={b} className="flex gap-3 items-start p-4 rounded-2xl bg-[var(--background)] border border-[var(--card-border)] text-sm leading-relaxed text-[var(--muted)]">
+                    <span className="mt-[7px] w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ) : (
             <div
               key={idx}
-              className={`flex flex-col lg:flex-row gap-10 lg:gap-16 items-center ${
+              className={`flex flex-col lg:flex-row gap-10 lg:gap-16 items-center mt-14 lg:mt-20 ${
                 item.align === 'left' ? 'lg:flex-row-reverse' : ''
               }`}
             >
